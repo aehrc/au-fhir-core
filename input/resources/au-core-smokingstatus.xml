@@ -9,6 +9,12 @@
   <title value="AU Core Smoking Status" />
   <status value="active" />
   <description value="This profile sets minimum expectations for an Observation resource to record, search, and fetch observations that represent a patient’s smoking status, i.e. current behaviour for all types of tobacco smoking, with standard coding. It is based on the FHIR [Observation](http://hl7.org/fhir/R4/observation.html) resource and identifies the *additional* mandatory core elements, extensions, vocabularies and value sets that **SHALL** be present in the Observation resource when conforming to this profile. It provides the floor for standards development for specific uses cases in an Australian context." />
+  <mapping>
+    <identity value="aucdi-tobacco-smoking-summary"/>
+    <uri value="http://hl7.org.au/fhir/cdi/StructureDefinition/TobaccoSmokingSummary"/>
+    <name value="AUCDI Tobacco Smoking Summary"/>
+    <comment value="Traceability to version 1.0.0 of the Tobacco Smoking Summary data group logical model in the Australian Clinical Data for Interoperability (AUCDI) implementation guide."/>
+  </mapping>
   <kind value="resource" />
   <abstract value="false" />
   <type value="Observation" />
@@ -27,6 +33,11 @@
         <xpath value="exists(f:*[starts-with(local-name(.), 'value')]) or exists(f:dataAbsentReason)"/>
         <source value="http://hl7.org.au/fhir/core/StructureDefinition/au-core-smokingstatus"/>
       </constraint>
+      <mapping>
+        <identity value="aucdi-tobacco-smoking-summary"/>
+        <map value="TobaccoSmokingSummary"/>
+        <comment value="This profile represents the point-in-time smoking status portion of the data group; other elements of the data group, such as commencement dates, quit date and pack years, are not constrained by this profile."/>
+      </mapping>
     </element>
     <element id="Observation.status">
       <extension url="http://hl7.org/fhir/StructureDefinition/obligation">
@@ -248,6 +259,10 @@
         <strength value="extensible" />
         <valueSet value="https://healthterminologies.gov.au/fhir/ValueSet/smoking-status-1" />
       </binding>
+      <mapping>
+        <identity value="aucdi-tobacco-smoking-summary"/>
+        <map value="TobaccoSmokingSummary.overallStatus"/>
+      </mapping>
     </element>
     <element id="Observation.dataAbsentReason">
       <extension url="http://hl7.org/fhir/StructureDefinition/obligation">
