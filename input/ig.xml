@@ -1087,7 +1087,7 @@
     </parameter>-->
 		<parameter>
 			<code value="excludemap"/>
-			<value value="true"/>
+			<value value="false"/>
 		</parameter>
 		<parameter>
 			<code value="path-expansion-params"/>
