@@ -1089,6 +1089,20 @@
 			<code value="excludemap"/>
 			<value value="false"/>
 		</parameter>
+		<!-- Suppress the mappings inherited from the base specification, so that the
+		     mappings tab shows only the AUCDI mappings. -->
+		<parameter>
+			<code value="suppress-mappings"/>
+			<value value="http://hl7.org/v3"/>
+		</parameter>
+		<parameter>
+			<code value="suppress-mappings"/>
+			<value value="http://hl7.org/fhir/fivews"/>
+		</parameter>
+		<parameter>
+			<code value="suppress-mappings"/>
+			<value value="http://hl7.org/v2"/>
+		</parameter>
 		<parameter>
 			<code value="path-expansion-params"/>
 			<value value="../input/_resources/exp-params.json"/>
